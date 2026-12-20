@@ -1,7 +1,8 @@
 package de.mymiggi.forgejo.mcp.client;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import jakarta.ws.rs.core.Response;
 import org.eclipse.microprofile.rest.client.ext.ResponseExceptionMapper;
 
@@ -10,7 +11,7 @@ import java.util.List;
 
 public class ForgejoResponseExceptionMapper implements ResponseExceptionMapper<ForgejoApiException>
 {
-	private static final ObjectMapper JSON = new ObjectMapper();
+	private static final ObjectMapper JSON = new JsonMapper();
 	private static final int MAX_DETAIL_LENGTH = 500;
 
 	@Override
@@ -47,13 +48,13 @@ public class ForgejoResponseExceptionMapper implements ResponseExceptionMapper<F
 		try
 		{
 			JsonNode json = JSON.readTree(body);
-			String message = json.path("message").asText("");
+			String message = json.path("message").asString("");
 			if (message.isBlank())
 			{
 				return null;
 			}
 			List<String> errors = new ArrayList<>();
-			json.path("errors").forEach(error -> errors.add(error.asText()));
+			json.path("errors").forEach(error -> errors.add(error.asString()));
 			return errors.isEmpty() ? message : message + " (" + String.join("; ", errors) + ")";
 		}
 		catch (Exception e)

@@ -12,9 +12,9 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.2</quarkus.platform.version>
-        <quarkus.mcp.version>2.1.1</quarkus.mcp.version>
-        <jsonschema-generator.version>4.38.0</jsonschema-generator.version>
+        <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
+        <quarkus.mcp.version>3.0.0.Beta1</quarkus.mcp.version>
+        <jsonschema-generator.version>5.0.0</jsonschema-generator.version>
         <skipITs>true</skipITs>
         <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
         <surefire-plugin.version>3.7.0</surefire-plugin.version>
@@ -72,6 +72,10 @@
             <artifactId>quarkus-smallrye-fault-tolerance</artifactId>
         </dependency>
         <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
             <groupId>io.quarkiverse.mcp</groupId>
             <artifactId>quarkus-mcp-server-http</artifactId>
             <version>${quarkus.mcp.version}</version>
@@ -83,12 +87,12 @@
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
+            <artifactId>quarkus-junit</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5-mockito</artifactId>
+            <artifactId>quarkus-junit-mockito</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
